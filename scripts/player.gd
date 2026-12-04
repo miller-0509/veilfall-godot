@@ -138,7 +138,7 @@ func stop() -> void:
 
 func fall_apart() -> void:
 	stop()
-	squash.modulate = Color(1.0, 0.35, 0.45)
+	squash.modulate = Palette.BLOOD_BRIGHT
 	var tween := create_tween()
 	tween.set_parallel(true)
 	tween.tween_property(squash, "rotation_degrees", 92.0, 0.48).set_ease(Tween.EASE_IN)

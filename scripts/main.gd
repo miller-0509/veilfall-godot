@@ -8,10 +8,10 @@ enum State { MENU, PLAYING, PAUSED, OVER }
 const SHARD_POINTS := 25
 const DEATH_HOLD := 0.9
 const WIN_HOLD := 1.05
-const SPIKE_REASON := "BROKEN ON THE SPIRES"
-const WRAITH_REASON := "DEVOURED BY THE WRAITHS"
-const ABYSS_REASON := "LOST TO THE ABYSS"
-const GATE_REASON := "THE GATE YIELDS"
+const SPIKE_REASON := "EMPALADO EN LAS AGUJAS"
+const WRAITH_REASON := "DEVORADO POR LOS ESPECTROS"
+const ABYSS_REASON := "PERDIDO EN EL ABISMO"
+const GATE_REASON := "EL PORTAL CEDE"
 
 var state := State.MENU
 var world: World
@@ -176,9 +176,9 @@ func _die(reason: String, by_wraith := false) -> void:
 	var player := world.player
 	player.stop()
 	Sound.play("wraith" if by_wraith else "hurt")
-	Effects.burst(world, player.position, 30, Palette.RED)
+	Effects.burst(world, player.position, 30, Palette.BLOOD_BRIGHT)
 	world.shake(10.0, 0.24)
-	hud.flash(Palette.RED, 0.3, 0.16)
+	hud.flash(Palette.BLOOD, 0.34, 0.16)
 	player.fall_apart()
 
 	var id := run_id
@@ -194,8 +194,8 @@ func _win() -> void:
 	var player := world.player
 	player.stop()
 	Sound.play("win")
-	Effects.burst(world, LevelOne.PORTAL, 46, Palette.CYAN)
-	hud.flash(Palette.CYAN, 0.25, 0.22)
+	Effects.burst(world, LevelOne.PORTAL, 46, Palette.GOLD_BRIGHT)
+	hud.flash(Palette.GOLD, 0.25, 0.22)
 	player.vanish()
 
 	var id := run_id
@@ -215,13 +215,13 @@ func _take_shard(shard: Shard) -> void:
 	collected += 1
 	score += SHARD_POINTS
 	Sound.play("orb")
-	Effects.burst(world, shard.position, 10, Palette.CYAN)
+	Effects.burst(world, shard.position, 10, Palette.GOLD_BRIGHT)
 
 
 func _on_jumped(air: bool) -> void:
 	Sound.play("double" if air else "jump")
 	if air:
-		Effects.burst(world, world.player.position + Vector2(0, 22), 10, Palette.CYAN)
+		Effects.burst(world, world.player.position + Vector2(0, 22), 10, Palette.BONE_DIM)
 
 
 func _on_dashed() -> void:
@@ -232,7 +232,7 @@ func _on_dashed() -> void:
 func _on_landed() -> void:
 	Sound.play("land")
 	world.shake(2.0, 0.07)
-	Effects.burst(world, world.player.position + Vector2(0, 26), 6, Palette.CYAN)
+	Effects.burst(world, world.player.position + Vector2(0, 26), 6, Palette.BONE_DIM)
 
 
 func _on_ghost(at: Vector2, flip: float) -> void:
@@ -240,7 +240,7 @@ func _on_ghost(at: Vector2, flip: float) -> void:
 	ghost_art.kind = "player"
 	ghost_art.position = at
 	ghost_art.scale = Vector2(flip, 1.0)
-	ghost_art.modulate = Color(1.0, 0.17, 0.84, 0.45)
+	ghost_art.modulate = Color(Palette.BLOOD_BRIGHT, 0.42)
 	world.add_child(ghost_art)
 	var tween := ghost_art.create_tween()
 	tween.set_parallel(true)

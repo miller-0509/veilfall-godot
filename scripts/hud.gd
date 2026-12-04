@@ -55,7 +55,7 @@ func _ready() -> void:
 	_build_pause()
 	_build_results()
 
-	flash_rect = _overlay(root, Color(Palette.RED, 0.0))
+	flash_rect = _overlay(root, Color(Palette.BLOOD, 0.0))
 	fade_rect = _overlay(root, Color(Palette.UI_VOID, 1.0))
 
 	show_menu()
@@ -89,7 +89,7 @@ func show_results(won: bool, reason: String, score: int, collected: int, total: 
 	results_root.visible = true
 
 	var accent := Palette.GOLD if won else Palette.BLOOD_BRIGHT
-	result_title.text = "VICTORY" if won else "YOU HAVE FALLEN"
+	result_title.text = "VICTORIA" if won else "HAS CAÍDO"
 	result_title.add_theme_color_override("font_shadow_color", accent)
 	result_reason.text = reason
 	result_reason.add_theme_color_override("font_color", accent)
@@ -101,8 +101,8 @@ func show_results(won: bool, reason: String, score: int, collected: int, total: 
 	result_values[3].text = _rank(won, collected, total)
 	result_values[3].add_theme_color_override("font_color", accent)
 
-	result_status.text = "THE REALM REMEMBERS YOUR NAME" if won else "THE DARKNESS KEEPS ITS PRIZE"
-	result_prompt.text = "R / ENTER TO WALK AGAIN" if won else "R / ENTER TO RISE AGAIN"
+	result_status.text = "EL REINO RECUERDA TU NOMBRE" if won else "LA OSCURIDAD RECLAMA SU TRIBUTO"
+	result_prompt.text = "R / ENTER PARA CAMINAR DE NUEVO" if won else "R / ENTER PARA ALZARTE DE NUEVO"
 
 	var count := clampi(total, 1, segments.size())
 	var slot := 392.0 / count
@@ -145,22 +145,22 @@ func _build_hud() -> void:
 	_rect(hud_root, Vector2(172, 0), Vector2(1, 74), Color(Palette.GOLD, 0.12))
 	_rect(hud_root, Vector2(774, 0), Vector2(1, 74), Color(Palette.GOLD, 0.12))
 
-	_text(hud_root, "SCORE", 26, 140, 26, 10, Palette.GOLD, HORIZONTAL_ALIGNMENT_LEFT)
+	_text(hud_root, "PUNTOS", 26, 140, 26, 10, Palette.GOLD, HORIZONTAL_ALIGNMENT_LEFT)
 	score_label = _text(hud_root, "0000", 26, 150, 58, 30, Palette.BONE, HORIZONTAL_ALIGNMENT_LEFT, true, Palette.GOLD)
 
-	_text(hud_root, "DATA SHARDS", 190, 200, 26, 10, Palette.BLOOD_BRIGHT, HORIZONTAL_ALIGNMENT_LEFT)
+	_text(hud_root, "FRAGMENTOS", 190, 200, 26, 10, Palette.BLOOD_BRIGHT, HORIZONTAL_ALIGNMENT_LEFT)
 	shard_label = _text(hud_root, "00/14", 190, 180, 52, 20, Palette.BLOOD_BRIGHT, HORIZONTAL_ALIGNMENT_LEFT, true, Palette.BLOOD)
 
-	_text(hud_root, "SECTOR 01 // NEON DISTRICT", 0, 960, 26, 11, Color(Palette.BONE_DIM, 0.8), HORIZONTAL_ALIGNMENT_CENTER)
+	_text(hud_root, "ESTANCIA I // UMBRAL DE CENIZA", 0, 960, 26, 11, Color(Palette.BONE_DIM, 0.8), HORIZONTAL_ALIGNMENT_CENTER)
 	time_label = _text(hud_root, "00:00", 0, 960, 50, 14, Palette.GOLD, HORIZONTAL_ALIGNMENT_CENTER, false, Palette.GOLD)
 
-	_text(hud_root, "DASH", 734, 200, 26, 10, Palette.GOLD, HORIZONTAL_ALIGNMENT_RIGHT)
+	_text(hud_root, "IMPULSO", 734, 200, 26, 10, Palette.GOLD, HORIZONTAL_ALIGNMENT_RIGHT)
 	_rect(hud_root, Vector2(792, 37), Vector2(144, 11), Color(Palette.GOLD, 0.42))
 	_rect(hud_root, Vector2(793, 38), Vector2(142, 9), Color(Palette.SHADOW, 0.85))
 	dash_fill = _rect(hud_root, Vector2(794, 39.5), Vector2(140, 5), Palette.GOLD)
 
-	_text(hud_root, "ESC  PAUSE", 734, 200, 62, 9, Color(Palette.BONE_DIM, 0.6), HORIZONTAL_ALIGNMENT_RIGHT)
-	_text(hud_root, "← → / A D  MOVE     SPACE  JUMP     SHIFT  DASH     M  SOUND", 20, 920, 524, 9, Color(Palette.BONE_DIM, 0.5), HORIZONTAL_ALIGNMENT_LEFT)
+	_text(hud_root, "ESC  PAUSA", 734, 200, 62, 9, Color(Palette.BONE_DIM, 0.6), HORIZONTAL_ALIGNMENT_RIGHT)
+	_text(hud_root, "← → / A D  MOVER     ESPACIO  SALTAR     SHIFT  IMPULSO     M  SONIDO", 20, 920, 524, 9, Color(Palette.BONE_DIM, 0.5), HORIZONTAL_ALIGNMENT_LEFT)
 
 
 func _build_menu() -> void:
@@ -171,12 +171,12 @@ func _build_menu() -> void:
 	frame.set_anchors_preset(Control.PRESET_FULL_RECT)
 	menu_root.add_child(frame)
 
-	_text(menu_root, "THE VEIL IS THIN", 0, 960, 68, 10, Palette.GOLD, HORIZONTAL_ALIGNMENT_CENTER, false, Color(Palette.GOLD, 0.6))
+	_text(menu_root, "EL VELO SE DESGARRA", 0, 960, 68, 10, Palette.GOLD, HORIZONTAL_ALIGNMENT_CENTER, false, Color(Palette.GOLD, 0.6))
 	_text(menu_root, "VEILFALL", 0, 960, 126, 74, Color(Palette.BLOOD, 0.3), HORIZONTAL_ALIGNMENT_CENTER, true, Palette.BLOOD)
 	var title := _text(menu_root, "VEILFALL", 0, 960, 122, 66, Palette.BONE, HORIZONTAL_ALIGNMENT_CENTER, true, Palette.GOLD_BRIGHT)
 	title.add_theme_color_override("font_outline_color", Palette.SHADOW)
 	title.add_theme_constant_override("outline_size", 2)
-	_text(menu_root, "A DARK FANTASY PLATFORMER", 0, 960, 196, 12, Palette.BLOOD_BRIGHT, HORIZONTAL_ALIGNMENT_CENTER, false, Palette.BLOOD)
+	_text(menu_root, "PLATAFORMAS DE FANTASÍA OSCURA", 0, 960, 196, 12, Palette.BLOOD_BRIGHT, HORIZONTAL_ALIGNMENT_CENTER, false, Palette.BLOOD)
 
 	var rule := Ornament.new()
 	rule.color = Palette.GOLD
@@ -185,7 +185,7 @@ func _build_menu() -> void:
 	menu_root.add_child(rule)
 
 	start_button = Button.new()
-	start_button.text = "PRESS ENTER TO DESCEND"
+	start_button.text = "PULSA ENTER PARA DESCENDER"
 	start_button.position = Vector2(225, 290)
 	start_button.size = Vector2(510, 76)
 	start_button.alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -202,7 +202,7 @@ func _build_menu() -> void:
 	start_button.pressed.connect(func() -> void: action_requested.emit("start"))
 	menu_root.add_child(start_button)
 
-	_text(menu_root, "← → / A D  MOVE      SPACE  JUMP / DOUBLE JUMP      SHIFT  DASH      ESC  PAUSE      M  SOUND", 0, 960, 512, 11, Color(Palette.BONE_DIM, 0.55), HORIZONTAL_ALIGNMENT_CENTER)
+	_text(menu_root, "← → / A D  MOVER      ESPACIO  SALTAR / DOBLE SALTO      SHIFT  IMPULSO      ESC  PAUSA      M  SONIDO", 0, 960, 512, 11, Color(Palette.BONE_DIM, 0.55), HORIZONTAL_ALIGNMENT_CENTER)
 
 
 func _build_pause() -> void:
@@ -214,14 +214,14 @@ func _build_pause() -> void:
 	panel.add_theme_stylebox_override("panel", _panel_style(Color(Palette.INK, 0.94), Palette.GOLD, 0.8))
 	pause_root.add_child(panel)
 
-	_text(pause_root, "THE WORLD HOLDS ITS BREATH", 0, 960, 208, 9, Color(Palette.GOLD, 0.7), HORIZONTAL_ALIGNMENT_CENTER, false, Palette.GOLD)
-	_text(pause_root, "PAUSED", 0, 960, 262, 46, Palette.BONE, HORIZONTAL_ALIGNMENT_CENTER, true, Palette.GOLD)
+	_text(pause_root, "EL MUNDO CONTIENE EL ALIENTO", 0, 960, 208, 9, Color(Palette.GOLD, 0.7), HORIZONTAL_ALIGNMENT_CENTER, false, Palette.GOLD)
+	_text(pause_root, "PAUSA", 0, 960, 262, 46, Palette.BONE, HORIZONTAL_ALIGNMENT_CENTER, true, Palette.GOLD)
 	var rule := Ornament.new()
 	rule.color = Palette.GOLD
 	rule.position = Vector2(330, 284)
 	rule.size = Vector2(300, 12)
 	pause_root.add_child(rule)
-	_text(pause_root, "ESC / P TO RESUME", 0, 960, 320, 12, Palette.GOLD_BRIGHT, HORIZONTAL_ALIGNMENT_CENTER, false, Palette.GOLD)
+	_text(pause_root, "ESC / P PARA CONTINUAR", 0, 960, 320, 12, Palette.GOLD_BRIGHT, HORIZONTAL_ALIGNMENT_CENTER, false, Palette.GOLD)
 
 
 func _build_results() -> void:
@@ -247,7 +247,7 @@ func _build_results() -> void:
 	panel.add_theme_stylebox_override("panel", _panel_style(Color(Palette.INK, 0.92), Palette.GOLD, 0.8))
 	results_root.add_child(panel)
 
-	var captions := ["SCORE", "DATA SHARDS", "TIME", "RANK"]
+	var captions := ["PUNTOS", "FRAGMENTOS", "TIEMPO", "RANGO"]
 	var columns := [272.0, 412.0, 548.0, 688.0]
 	for i in captions.size():
 		_text(results_root, captions[i], columns[i] - 80.0, 160, 258, 9, Palette.BONE_DIM, HORIZONTAL_ALIGNMENT_CENTER)
@@ -261,7 +261,7 @@ func _build_results() -> void:
 		segments.append(segment)
 
 	result_prompt = _text(results_root, "", 0, 960, 448, 16, Palette.GOLD_BRIGHT, HORIZONTAL_ALIGNMENT_CENTER, true, Palette.GOLD)
-	_text(results_root, "ESC TO RETURN TO THE GATE", 0, 960, 482, 11, Color(Palette.BONE_DIM, 0.5), HORIZONTAL_ALIGNMENT_CENTER)
+	_text(results_root, "ESC PARA VOLVER AL UMBRAL", 0, 960, 482, 11, Color(Palette.BONE_DIM, 0.5), HORIZONTAL_ALIGNMENT_CENTER)
 
 
 func _blink(node: CanvasItem) -> void:

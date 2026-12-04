@@ -1,7 +1,7 @@
 class_name LevelOne
 extends RefCounted
 
-## Sector 01. Positions are world-space centres, except SPIKES whose y is the ground line.
+## Estancia I. Positions are world-space centres, except SPIKES whose y is the ground line.
 
 const WIDTH := 3840.0
 const HEIGHT := 540.0
@@ -10,18 +10,18 @@ const PORTAL := Vector2(3730, 380)
 
 ## [x, y, w, h, accent]
 const PLATFORMS := [
-	[430, 490, 860, 44, "cyan"],
-	[1310, 490, 620, 44, "cyan"],
-	[2060, 490, 560, 44, "cyan"],
-	[2740, 490, 480, 44, "cyan"],
-	[3490, 490, 700, 44, "cyan"],
-	[940, 392, 150, 22, "magenta"],
-	[1180, 372, 170, 22, "cyan"],
-	[1690, 410, 150, 22, "purple"],
-	[1900, 348, 150, 22, "cyan"],
-	[2110, 286, 150, 22, "magenta"],
-	[2960, 380, 150, 22, "cyan"],
-	[3330, 356, 190, 22, "purple"],
+	[430, 490, 860, 44, "gold"],
+	[1310, 490, 620, 44, "gold"],
+	[2060, 490, 560, 44, "gold"],
+	[2740, 490, 480, 44, "gold"],
+	[3490, 490, 700, 44, "gold"],
+	[940, 392, 150, 22, "blood"],
+	[1180, 372, 170, 22, "gold"],
+	[1690, 410, 150, 22, "ember"],
+	[1900, 348, 150, 22, "gold"],
+	[2110, 286, 150, 22, "blood"],
+	[2960, 380, 150, 22, "gold"],
+	[3330, 356, 190, 22, "ember"],
 ]
 
 ## [x, y, w, h, toX, duration in seconds]

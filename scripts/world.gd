@@ -102,7 +102,7 @@ func _build_mover(spec: Array) -> void:
 	var start := Vector2(spec[0], spec[1])
 	var target := Vector2(spec[4], spec[1])
 	var duration: float = spec[5]
-	_attach(body, start, Vector2(spec[2], spec[3]), "cyan")
+	_attach(body, start, Vector2(spec[2], spec[3]), "ember")
 
 	var tween := create_tween().set_loops()
 	tween.tween_property(body, "position", target, duration).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
