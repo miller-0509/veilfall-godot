@@ -1,8 +1,17 @@
 # VEILFALL
 
-A dark fantasy platformer for Windows, built with **Godot 4.7**.
+[![Download for Windows](https://img.shields.io/badge/download-Windows%20(.exe)-c9a25a?style=for-the-badge&logo=windows&logoColor=eadfc8)](https://github.com/miller-0509/veilfall-godot/releases/latest)
+[![Godot 4.7](https://img.shields.io/badge/Godot-4.7-478cbf?style=for-the-badge&logo=godotengine&logoColor=white)](https://godotengine.org)
+
+![VEILFALL main menu](media/menu.png)
 
 Descend into **Sector 01 — The Neon District**, slip past the patrolling wraiths, gather the data shards and reach the gate before the dark claims you. The neon city stays in the world; the interface is an old grimoire of bone lettering, antique gold and burgundy stone.
+
+![Gameplay](media/gameplay.png)
+
+## Download
+
+Get **`VEILFALL.exe`** from the [latest release](https://github.com/miller-0509/veilfall-godot/releases/latest). It is a single self-contained file for Windows 10/11 (64-bit). No installation needed.
 
 ## Controls
 
