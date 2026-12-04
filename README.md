@@ -26,6 +26,15 @@ Get **`VEILFALL.exe`** from the [latest release](https://github.com/miller-0509/
 | Sound on/off | `M` |
 | Fullscreen | `F11` |
 
+## Random levels
+
+Every attempt generates a fresh layout. The platforms, the moving platform, the 14 data shards and the gate stay in place, but **obstacles and enemies are randomized**:
+
+- **Spikes:** between 3 and 6 per attempt, random width, placed only on ground segments. They never cover a shard, sit under the moving platform, or cross a gap, so every generated layout stays crossable.
+- **Wraiths:** between 4 and 6, most patrolling the ground and the rest floating, with random patrol band, speed and phase.
+
+A new random seed is used each run. To reproduce a layout while testing, pass `--seed=<n>`, for example `godot --path . -- --stage=play --seed=12345`.
+
 ## Scoring
 
 Each data shard is worth 25 points. Your rank depends on how many shards you collect and whether you reach the gate: **S** (gate reached with all 14 shards), **A** (85% or more), **B** (60% or more), **C** (35% or more), **D** otherwise.

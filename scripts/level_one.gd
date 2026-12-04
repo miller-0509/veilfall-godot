@@ -1,7 +1,7 @@
 class_name LevelOne
 extends RefCounted
 
-## Estancia I. Positions are world-space centres, except SPIKES whose y is the ground line.
+## Estancia I. Positions are world-space centres. Spikes and enemies are generated per attempt.
 
 const WIDTH := 3840.0
 const HEIGHT := 540.0
@@ -36,19 +36,74 @@ const SHARDS := [
 	[2740, 410], [2930, 410], [3330, 295], [3450, 410],
 ]
 
-## [x, y, w]
-const SPIKES := [
-	[1150, 468, 110],
-	[1960, 468, 130],
-	[2650, 468, 130],
-	[3260, 468, 100],
+## Ground segments where spikes and walking wraiths may appear. The gaps
+## between them are never used, so every generated layout stays crossable.
+const FLOOR_SEGMENTS := [
+	[260.0, 820.0],
+	[1020.0, 1600.0],
+	[1800.0, 2320.0],
+	[2710.0, 2960.0],
+	[3160.0, 3560.0],
 ]
+const FLOOR_TOP := 468.0
+const FLOOR_Y := 422.0
+const AIR_Y_MIN := 260.0
+const AIR_Y_MAX := 330.0
 
-## [x, y, minX, maxX, speed, phase]
-const ENEMIES := [
-	[760, 424, 590, 930, 54, 0.0],
-	[1480, 422, 1330, 1780, 68, 1.4],
-	[2200, 300, 2030, 2360, 46, 2.2],
-	[3040, 422, 2880, 3220, 72, 0.7],
-	[3450, 296, 3330, 3590, 52, 3.1],
-]
+
+## Builds the random obstacles and enemies for one attempt.
+## Returns { "spikes": [[x, y, w], ...], "enemies": [[x, y, minX, maxX, speed, phase], ...] }.
+static func generate(seed_value: int) -> Dictionary:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_value
+	return {
+		"spikes": _spikes(rng),
+		"enemies": _enemies(rng),
+	}
+
+
+static func _spikes(rng: RandomNumberGenerator) -> Array:
+	var spikes := []
+	var target := rng.randi_range(3, 6)
+	var attempts := 0
+	while spikes.size() < target and attempts < 80:
+		attempts += 1
+		var segment: Array = FLOOR_SEGMENTS[rng.randi_range(0, FLOOR_SEGMENTS.size() - 1)]
+		var width := float(rng.randi_range(80, 130))
+		var x := rng.randf_range(segment[0] + width * 0.5, segment[1] - width * 0.5)
+		if _has_room(spikes, x, width):
+			spikes.append([x, FLOOR_TOP, width])
+	return spikes
+
+
+static func _has_room(spikes: Array, x: float, width: float) -> bool:
+	for spike in spikes:
+		if absf(x - spike[0]) < (width + spike[2]) * 0.5 + 60.0:
+			return false
+	for shard in SHARDS:
+		if shard[1] >= FLOOR_TOP - 50.0 and absf(x - shard[0]) < width * 0.5 + 34.0:
+			return false
+	for mover in MOVERS:
+		if absf(x - mover[4]) < (width + mover[2]) * 0.5 + 30.0 or absf(x - mover[0]) < (width + mover[2]) * 0.5 + 30.0:
+			return false
+	return true
+
+
+static func _enemies(rng: RandomNumberGenerator) -> Array:
+	var enemies := []
+	var count := rng.randi_range(4, 6)
+	for i in count:
+		var speed := rng.randf_range(46.0, 74.0)
+		var phase := rng.randf_range(0.0, TAU)
+		if rng.randf() < 0.6:
+			var segment: Array = FLOOR_SEGMENTS[rng.randi_range(0, FLOOR_SEGMENTS.size() - 1)]
+			var band := minf(rng.randf_range(180.0, 300.0), segment[1] - segment[0])
+			var min_x := rng.randf_range(segment[0], segment[1] - band)
+			var max_x := min_x + band
+			enemies.append([rng.randf_range(min_x, max_x), FLOOR_Y, min_x, max_x, speed, phase])
+		else:
+			var min_air := rng.randf_range(900.0, 3300.0)
+			var max_air := min_air + rng.randf_range(200.0, 260.0)
+			var air_y := rng.randf_range(AIR_Y_MIN, AIR_Y_MAX)
+			enemies.append([rng.randf_range(min_air, max_air), air_y, min_air, max_air, speed, phase])
+	return enemies

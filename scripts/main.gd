@@ -25,6 +25,8 @@ var elapsed := 0.0
 var dead := false
 var won := false
 var run_id := 0
+var run_seed := 0
+var debug_seed := 0
 var debug_stage := ""
 var shot_path := ""
 
@@ -135,7 +137,8 @@ func _start_run() -> void:
 	dead = false
 	won = false
 
-	world.build()
+	run_seed = debug_seed if debug_seed != 0 else randi()
+	world.build(run_seed)
 	world.visible = true
 	total = world.shards.size()
 
@@ -308,6 +311,8 @@ func _parse_args() -> void:
 			debug_stage = arg.trim_prefix("--stage=")
 		elif arg.begins_with("--shot="):
 			shot_path = arg.trim_prefix("--shot=")
+		elif arg.begins_with("--seed="):
+			debug_seed = int(arg.trim_prefix("--seed="))
 	if debug_stage != "":
 		_run_debug_stage()
 
@@ -340,6 +345,20 @@ func _run_debug_stage() -> void:
 			_start_run()
 			await get_tree().create_timer(0.8).timeout
 			_teleport_for_test(debug_stage)
+		"layout":
+			var signatures := {}
+			var valid := true
+			for s in range(1, 41):
+				var layout := LevelOne.generate(s)
+				signatures[str(layout)] = true
+				for spike in layout["spikes"]:
+					var inside := false
+					for segment in LevelOne.FLOOR_SEGMENTS:
+						if spike[0] - spike[2] * 0.5 >= segment[0] and spike[0] + spike[2] * 0.5 <= segment[1]:
+							inside = true
+					valid = valid and inside
+				valid = valid and layout["spikes"].size() >= 3 and layout["enemies"].size() >= 4
+			print("LAYOUT seeds=40 distinct=%d valid=%s sample=%s" % [signatures.size(), valid, str(LevelOne.generate(7))])
 		"slay":
 			_start_run()
 			await get_tree().create_timer(0.8).timeout

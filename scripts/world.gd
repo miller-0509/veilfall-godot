@@ -10,8 +10,9 @@ var wraiths: Array[Wraith] = []
 var spikes: Array[Rect2] = []
 
 
-func build() -> void:
+func build(seed_value: int) -> void:
 	clear()
+	var layout := LevelOne.generate(seed_value)
 
 	for platform in LevelOne.PLATFORMS:
 		_attach(StaticBody2D.new(), Vector2(platform[0], platform[1]), Vector2(platform[2], platform[3]), platform[4])
@@ -25,7 +26,7 @@ func build() -> void:
 		add_child(shard)
 		shards.append(shard)
 
-	for spike_spec in LevelOne.SPIKES:
+	for spike_spec in layout["spikes"]:
 		var spike := Art.new()
 		spike.kind = "spike"
 		spike.size = Vector2(spike_spec[2], 22.0)
@@ -33,9 +34,10 @@ func build() -> void:
 		add_child(spike)
 		spikes.append(Rect2(spike_spec[0] - spike_spec[2] * 0.5, spike_spec[1] - 22.0, spike_spec[2], 22.0))
 
-	for i in LevelOne.ENEMIES.size():
+	var enemies: Array = layout["enemies"]
+	for i in enemies.size():
 		var wraith := Wraith.new()
-		wraith.setup(LevelOne.ENEMIES[i], 1.0 if i % 2 == 0 else -1.0)
+		wraith.setup(enemies[i], 1.0 if i % 2 == 0 else -1.0)
 		add_child(wraith)
 		wraiths.append(wraith)
 
