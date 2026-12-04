@@ -14,7 +14,8 @@ const MOVE_SPEED := 315.0
 const JUMP_VELOCITY := -730.0
 const AIR_JUMP_VELOCITY := -665.0
 const DASH_SPEED := 650.0
-const DASH_DURATION := 0.145
+const DASH_DURATION := 0.15
+const SLASH_DURATION := 0.22
 const DASH_COOLDOWN := 0.78
 const COYOTE_TIME := 0.11
 const JUMP_BUFFER := 0.13
@@ -27,6 +28,7 @@ var active := true
 var facing := 1.0
 var dashing := false
 var dash_remaining := 0.0
+var slash_remaining := 0.0
 var dash_cooldown := 0.0
 var coyote := 0.0
 var jump_buffer := 0.0
@@ -67,6 +69,9 @@ func _physics_process(delta: float) -> void:
 
 	if dash_cooldown > 0.0:
 		dash_cooldown = maxf(0.0, dash_cooldown - delta)
+
+	if slash_remaining > 0.0:
+		slash_remaining = maxf(0.0, slash_remaining - delta)
 
 	if dashing:
 		dash_remaining -= delta
@@ -117,8 +122,8 @@ func _physics_process(delta: float) -> void:
 		_start_dash()
 
 	art.scale.x = facing
-	art.slashing = dashing
-	art.slash_t = clampf(1.0 - dash_remaining / DASH_DURATION, 0.0, 1.0) if dashing else 0.0
+	art.slashing = is_slashing()
+	art.slash_t = clampf(1.0 - slash_remaining / SLASH_DURATION, 0.0, 1.0) if is_slashing() else 0.0
 
 	prev_vy = velocity.y
 	move_and_slide()
@@ -134,15 +139,20 @@ func dash_ratio() -> float:
 	return clampf(1.0 - dash_cooldown / DASH_COOLDOWN, 0.0, 1.0)
 
 
+func is_slashing() -> bool:
+	return slash_remaining > 0.0
+
+
 func slash_box() -> Rect2:
-	var reach := 36.0
-	var left := position.x - 14.0 if facing > 0.0 else position.x - 14.0 - reach
-	return Rect2(left, position.y - 28.0, 28.0 + reach, 56.0)
+	var reach := 46.0
+	var left := position.x - 16.0 if facing > 0.0 else position.x - 16.0 - reach
+	return Rect2(left, position.y - 30.0, 32.0 + reach, 60.0)
 
 
 func stop() -> void:
 	active = false
 	dashing = false
+	slash_remaining = 0.0
 	art.slashing = false
 	velocity = Vector2.ZERO
 
@@ -175,6 +185,7 @@ func _jump(velocity_y: float, air: bool) -> void:
 func _start_dash() -> void:
 	dashing = true
 	dash_remaining = DASH_DURATION
+	slash_remaining = SLASH_DURATION
 	dash_cooldown = DASH_COOLDOWN
 	ghost_clock = 0.0
 	velocity = Vector2(facing * DASH_SPEED, 0.0)

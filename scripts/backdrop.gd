@@ -117,7 +117,7 @@ func _build_near_ruins(rng: RandomNumberGenerator) -> void:
 
 func _draw() -> void:
 	var cam := Vector2.ZERO
-	if world and world.camera:
+	if world and is_instance_valid(world.camera):
 		cam = world.camera.get_screen_center_position()
 
 	# Nocturnal dark fantasy sky gradient

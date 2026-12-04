@@ -99,7 +99,7 @@ func _process(delta: float) -> void:
 		if wraith.slain:
 			continue
 		var wraith_box := Rect2(wraith.position + Vector2(-17, -18), Vector2(34, 48))
-		if player.dashing and wraith_box.intersects(slash):
+		if player.is_slashing() and wraith_box.intersects(slash):
 			_slay_wraith(wraith, player.facing)
 		elif wraith_box.intersects(box):
 			_die(WRAITH_REASON, true)

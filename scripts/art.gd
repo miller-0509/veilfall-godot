@@ -85,14 +85,14 @@ func _draw_sword_slash() -> void:
 	var swing := lerpf(-1.15, 0.72, slash_t)
 	var hand := Vector2(6.0, -3.0)
 	var dir := Vector2(cos(swing), sin(swing))
-	var tip := hand + dir * 34.0
+	var tip := hand + dir * 40.0
 	var guard_dir := Vector2(-dir.y, dir.x)
 
 	# Sweeping crimson & gold slash arcs
 	var arc_start := swing - 1.35
-	draw_arc(hand, 34.0, arc_start, swing, 18, Color(Palette.BLOOD_BRIGHT, 0.75 * alpha), 4.5)
-	draw_arc(hand, 30.0, arc_start + 0.18, swing, 18, Color(Palette.GOLD_BRIGHT, 0.9 * alpha), 2.2)
-	draw_arc(hand, 24.0, arc_start + 0.32, swing, 14, Color(Palette.BONE, 0.55 * alpha), 1.4)
+	draw_arc(hand, 40.0, arc_start, swing, 18, Color(Palette.BLOOD_BRIGHT, 0.78 * alpha), 4.8)
+	draw_arc(hand, 35.0, arc_start + 0.18, swing, 18, Color(Palette.GOLD_BRIGHT, 0.92 * alpha), 2.4)
+	draw_arc(hand, 28.0, arc_start + 0.32, swing, 14, Color(Palette.BONE, 0.6 * alpha), 1.5)
 
 	# Dark fantasy broadsword
 	draw_line(hand - dir * 5.0, hand + dir * 5.0, Palette.IRON, 2.5)
