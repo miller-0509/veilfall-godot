@@ -5,7 +5,7 @@
 
 ![VEILFALL main menu](media/menu.png)
 
-Descend into **Sector 01 — The Neon District**, slip past the patrolling wraiths, gather the data shards and reach the gate before the dark claims you. The neon city stays in the world; the interface is an old grimoire of bone lettering, antique gold and burgundy stone.
+Descend into **Estancia I — Umbral de Ceniza**, slip past the patrolling wraiths, gather the fourteen data shards and reach the gate before the dark claims you. The interface is written in Spanish, and it reads like an old grimoire: bone lettering, antique gold and burgundy stone.
 
 ![Gameplay](media/gameplay.png)
 
@@ -19,12 +19,16 @@ Get **`VEILFALL.exe`** from the [latest release](https://github.com/miller-0509/
 | --- | --- |
 | Move | `←` `→` / `A` `D` |
 | Jump / double jump | `Space` / `W` / `↑` |
-| Dash | `Shift` |
+| Dash (Impulso) | `Shift` |
 | Pause | `Esc` / `P` |
 | Start / retry | `Enter` / `Space` / `R` |
-| Return to the gate (menu) | `Esc` on the results screen |
+| Return to the threshold (menu) | `Esc` on the results screen |
 | Sound on/off | `M` |
 | Fullscreen | `F11` |
+
+## Scoring
+
+Each data shard is worth 25 points. Your rank depends on how many shards you collect and whether you reach the gate: **S** (gate reached with all 14 shards), **A** (85% or more), **B** (60% or more), **C** (35% or more), **D** otherwise.
 
 ## Requirements
 
@@ -66,17 +70,17 @@ scenes/main.tscn            Root scene (creates everything else in code)
 fonts/                      Cinzel and EB Garamond (SIL Open Font License)
 scripts/
   main.gd                   Flow: menu, run, pause, results, rules, input
-  world.gd                  Builds Sector 01 and owns the run's objects
+  world.gd                  Builds Estancia I and owns the run's objects
   player.gd                 Movement, jump, double jump, dash, coyote time
   wraith.gd                 Patrolling enemy
   shard.gd                  Collectible data shard
-  backdrop.gd               Parallax neon city, sun and grid
+  backdrop.gd               Parallax city, sun and grid
   art.gd                    Procedural sprites (drawn with _draw)
   ornament.gd               Gothic frame and rules for the interface
   hud.gd                    HUD, menu, pause and results screens
   effects.gd                Particle bursts
   audio.gd                  Autoload "Sound": synthesized effects and music
-  level_one.gd              Sector 01 layout as data
+  level_one.gd              Estancia I layout as data
   palette.gd                Colour palette
 ```
 
