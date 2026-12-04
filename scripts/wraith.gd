@@ -11,6 +11,7 @@ var dir := 1.0
 var base_y := 0.0
 var phase := 0.0
 var clock := 0.0
+var slain := false
 var art: Art
 
 
@@ -45,3 +46,17 @@ func _process(delta: float) -> void:
 	rotation = deg_to_rad(sin(s * 0.6) * 2.2)
 	art.scale.x = -1.0 if dir < 0.0 else 1.0
 	art.modulate = Color(1, 1, 1, 0.94 + sin(s * 2.1) * 0.05)
+
+
+func slay(hit_dir: float) -> void:
+	if slain:
+		return
+	slain = true
+	set_process(false)
+	var tween := create_tween()
+	tween.set_parallel(true)
+	tween.tween_property(self, "position", position + Vector2(hit_dir * 26.0, -14.0), 0.22).set_ease(Tween.EASE_OUT)
+	tween.tween_property(self, "rotation", hit_dir * 0.45, 0.22)
+	tween.tween_property(self, "scale", Vector2(1.25, 0.55), 0.22)
+	tween.tween_property(self, "modulate:a", 0.0, 0.22)
+	tween.chain().tween_callback(hide)

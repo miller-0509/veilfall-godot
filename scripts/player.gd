@@ -116,6 +116,8 @@ func _physics_process(delta: float) -> void:
 		_start_dash()
 
 	art.scale.x = facing
+	art.slashing = dashing
+	art.slash_t = clampf(1.0 - dash_remaining / DASH_DURATION, 0.0, 1.0) if dashing else 0.0
 
 	prev_vy = velocity.y
 	move_and_slide()
@@ -131,8 +133,16 @@ func dash_ratio() -> float:
 	return clampf(1.0 - dash_cooldown / DASH_COOLDOWN, 0.0, 1.0)
 
 
+func slash_box() -> Rect2:
+	var reach := 36.0
+	var left := position.x - 14.0 if facing > 0.0 else position.x - 14.0 - reach
+	return Rect2(left, position.y - 28.0, 28.0 + reach, 56.0)
+
+
 func stop() -> void:
 	active = false
+	dashing = false
+	art.slashing = false
 	velocity = Vector2.ZERO
 
 

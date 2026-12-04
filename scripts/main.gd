@@ -6,6 +6,7 @@ extends Node2D
 enum State { MENU, PLAYING, PAUSED, OVER }
 
 const SHARD_POINTS := 25
+const WRAITH_POINTS := 50
 const DEATH_HOLD := 0.9
 const WIN_HOLD := 1.05
 const SPIKE_REASON := "EMPALADO EN LAS AGUJAS"
@@ -90,9 +91,15 @@ func _process(delta: float) -> void:
 	elapsed += delta
 	var player := world.player
 	var box := Rect2(player.position + Vector2(-13, -26), Vector2(26, 52))
+	var slash := player.slash_box()
 
 	for wraith in world.wraiths:
-		if Rect2(wraith.position + Vector2(-17, -18), Vector2(34, 48)).intersects(box):
+		if wraith.slain:
+			continue
+		var wraith_box := Rect2(wraith.position + Vector2(-17, -18), Vector2(34, 48))
+		if player.dashing and wraith_box.intersects(slash):
+			_slay_wraith(wraith, player.facing)
+		elif wraith_box.intersects(box):
 			_die(WRAITH_REASON, true)
 			return
 
@@ -210,6 +217,16 @@ func _show_results(reason: String) -> void:
 	hud.show_results(won, reason, score, collected, total, elapsed)
 
 
+func _slay_wraith(wraith: Wraith, hit_dir: float) -> void:
+	wraith.slay(hit_dir)
+	score += WRAITH_POINTS
+	Sound.play("slash_hit")
+	world.shake(6.0, 0.14)
+	hud.flash(Palette.GOLD, 0.12, 0.1)
+	Effects.burst(world, wraith.position, 20, Palette.BLOOD_BRIGHT)
+	Effects.burst(world, wraith.position, 10, Palette.GOLD_BRIGHT)
+
+
 func _take_shard(shard: Shard) -> void:
 	shard.collect()
 	collected += 1
@@ -323,6 +340,16 @@ func _run_debug_stage() -> void:
 			_start_run()
 			await get_tree().create_timer(0.8).timeout
 			_teleport_for_test(debug_stage)
+		"slay":
+			_start_run()
+			await get_tree().create_timer(0.8).timeout
+			var target := world.wraiths[0]
+			world.player.position = target.position + Vector2(-40.0, 0.0)
+			await get_tree().create_timer(0.1).timeout
+			Input.action_press("dash")
+			await get_tree().create_timer(0.05).timeout
+			Input.action_release("dash")
+			print("SLAY slain=%s score=%d dead=%s" % [target.slain, score, dead])
 		"run":
 			_start_run()
 			await get_tree().create_timer(0.8).timeout

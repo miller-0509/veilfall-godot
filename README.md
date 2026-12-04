@@ -59,7 +59,7 @@ The main scene accepts developer arguments after `--` to render one screen, save
 godot --path . -- --stage=menu --shot=menu.png
 ```
 
-Stages: `menu`, `play`, `pause`, `lost`, `win`, `over`, plus `wraith`, `spike`, `shard`, `portal`, `abyss` (teleports the player onto that hazard so the real collision logic runs) and `run` (prints movement, jump and dash values).
+Stages: `menu`, `play`, `pause`, `over`, plus `wraith`, `spike`, `shard`, `portal`, `abyss` (teleports the player onto that hazard so the real collision logic runs), `slay` (dashes through a wraith and prints the result) and `run` (prints movement, jump and dash values).
 
 ## Project structure
 

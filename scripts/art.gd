@@ -9,6 +9,8 @@ var size := Vector2.ZERO
 var accent := Palette.GOLD
 var animated := false
 var time := 0.0
+var slashing := false
+var slash_t := 0.0
 
 
 func _process(delta: float) -> void:
@@ -73,6 +75,30 @@ func _player() -> void:
 	draw_rect(Rect2(-2, 2, 5, 4), Palette.GOLD)
 	draw_line(Vector2(-5, 22), Vector2(-5, 28), Palette.STONE_EDGE, 2.5)
 	draw_line(Vector2(5, 22), Vector2(5, 28), Palette.STONE_EDGE, 2.5)
+
+	if slashing:
+		_draw_sword_slash()
+
+
+func _draw_sword_slash() -> void:
+	var alpha := 1.0 - slash_t * 0.35
+	var swing := lerpf(-1.15, 0.72, slash_t)
+	var hand := Vector2(6.0, -3.0)
+	var dir := Vector2(cos(swing), sin(swing))
+	var tip := hand + dir * 34.0
+	var guard_dir := Vector2(-dir.y, dir.x)
+
+	# Sweeping crimson & gold slash arcs
+	var arc_start := swing - 1.35
+	draw_arc(hand, 34.0, arc_start, swing, 18, Color(Palette.BLOOD_BRIGHT, 0.75 * alpha), 4.5)
+	draw_arc(hand, 30.0, arc_start + 0.18, swing, 18, Color(Palette.GOLD_BRIGHT, 0.9 * alpha), 2.2)
+	draw_arc(hand, 24.0, arc_start + 0.32, swing, 14, Color(Palette.BONE, 0.55 * alpha), 1.4)
+
+	# Dark fantasy broadsword
+	draw_line(hand - dir * 5.0, hand + dir * 5.0, Palette.IRON, 2.5)
+	draw_line(hand + dir * 5.0 - guard_dir * 5.5, hand + dir * 5.0 + guard_dir * 5.5, Palette.GOLD, 2.4)
+	draw_line(hand + dir * 5.0, tip, Palette.BONE, 3.0)
+	draw_line(hand + dir * 6.0, tip - dir * 2.0, Color(Palette.GOLD_BRIGHT, 0.8), 1.2)
 
 
 func _wraith() -> void:

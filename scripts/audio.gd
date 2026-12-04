@@ -28,6 +28,7 @@ func _ready() -> void:
 		"hurt": _sweep(190.0, 60.0, 0.22, "square", 0.22),
 		"wraith": _sweep(420.0, 58.0, 0.7, "saw", 0.2),
 		"select": _sweep(600.0, 900.0, 0.07, "triangle", 0.2),
+		"slash_hit": _sweep(780.0, 140.0, 0.18, "saw", 0.26),
 		"win": _arpeggio([523.25, 659.25, 783.99, 1046.5], 0.12, 0.22),
 	}
 
