@@ -36,6 +36,7 @@ var was_on_floor := false
 var prev_vy := 0.0
 var ghost_clock := 0.0
 var squash: Node2D
+var squash_tween: Tween
 var art: Art
 
 
@@ -186,7 +187,9 @@ func _end_dash() -> void:
 
 
 func _squash(target: Vector2) -> void:
+	if squash_tween:
+		squash_tween.kill()
 	squash.scale = Vector2.ONE
-	var tween := create_tween()
-	tween.tween_property(squash, "scale", target, 0.04)
-	tween.tween_property(squash, "scale", Vector2.ONE, 0.04)
+	squash_tween = create_tween()
+	squash_tween.tween_property(squash, "scale", target, 0.04)
+	squash_tween.tween_property(squash, "scale", Vector2.ONE, 0.04)

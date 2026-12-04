@@ -357,6 +357,9 @@ func _run_debug_stage() -> void:
 						if spike[0] - spike[2] * 0.5 >= segment[0] and spike[0] + spike[2] * 0.5 <= segment[1]:
 							inside = true
 					valid = valid and inside
+					for shard in LevelOne.SHARDS:
+						if absf(spike[0] - shard[0]) < spike[2] * 0.5 + 34.0:
+							valid = false
 				valid = valid and layout["spikes"].size() >= 3 and layout["enemies"].size() >= 4
 			print("LAYOUT seeds=40 distinct=%d valid=%s sample=%s" % [signatures.size(), valid, str(LevelOne.generate(7))])
 		"slay":

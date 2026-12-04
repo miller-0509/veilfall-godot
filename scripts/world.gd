@@ -8,6 +8,7 @@ var camera: Camera2D
 var shards: Array[Shard] = []
 var wraiths: Array[Wraith] = []
 var spikes: Array[Rect2] = []
+var shake_tween: Tween
 
 
 func build(seed_value: int) -> void:
@@ -63,6 +64,9 @@ func build(seed_value: int) -> void:
 
 
 func clear() -> void:
+	if shake_tween:
+		shake_tween.kill()
+		shake_tween = null
 	for child in get_children():
 		remove_child(child)
 		child.free()
@@ -74,12 +78,14 @@ func clear() -> void:
 
 
 func shake(strength: float, duration: float) -> void:
-	if camera == null:
+	if not is_instance_valid(camera):
 		return
-	var tween := create_tween()
+	if shake_tween:
+		shake_tween.kill()
+	shake_tween = create_tween()
 	for i in 5:
-		tween.tween_property(camera, "offset", Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)) * strength, duration / 5.0)
-	tween.tween_property(camera, "offset", Vector2.ZERO, 0.04)
+		shake_tween.tween_property(camera, "offset", Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)) * strength, duration / 5.0)
+	shake_tween.tween_property(camera, "offset", Vector2.ZERO, 0.04)
 
 
 func _attach(body: CollisionObject2D, center: Vector2, size: Vector2, accent: String) -> void:

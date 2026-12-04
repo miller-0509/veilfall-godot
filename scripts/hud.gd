@@ -27,6 +27,7 @@ var result_status: Label
 var result_prompt: Label
 var segments: Array[ColorRect] = []
 var blink_tween: Tween
+var flash_tween: Tween
 
 
 func _ready() -> void:
@@ -90,10 +91,10 @@ func show_results(won: bool, reason: String, score: int, collected: int, total: 
 
 	var accent := Palette.GOLD if won else Palette.BLOOD_BRIGHT
 	result_title.text = "VICTORIA" if won else "HAS CAÍDO"
-	result_title.add_theme_color_override("font_shadow_color", accent)
+	result_title.add_theme_color_override("font_shadow_color", Color(accent, 0.6))
 	result_reason.text = reason
 	result_reason.add_theme_color_override("font_color", accent)
-	result_reason.add_theme_color_override("font_shadow_color", accent)
+	result_reason.add_theme_color_override("font_shadow_color", Color(accent, 0.5))
 
 	result_values[0].text = "%04d" % score
 	result_values[1].text = "%d/%d" % [collected, total]
@@ -127,9 +128,11 @@ func update_stats(score: int, collected: int, total: int, elapsed: float, dash_r
 
 
 func flash(color: Color, peak: float, duration: float) -> void:
+	if flash_tween:
+		flash_tween.kill()
 	flash_rect.color = Color(color, peak)
-	var tween := create_tween()
-	tween.tween_property(flash_rect, "color:a", 0.0, duration)
+	flash_tween = create_tween()
+	flash_tween.tween_property(flash_rect, "color:a", 0.0, duration)
 
 
 func fade_in(duration: float) -> void:

@@ -73,7 +73,22 @@ static func _spikes(rng: RandomNumberGenerator) -> Array:
 		var x := rng.randf_range(segment[0] + width * 0.5, segment[1] - width * 0.5)
 		if _has_room(spikes, x, width):
 			spikes.append([x, FLOOR_TOP, width])
+	_fill_minimum(spikes, 3)
 	return spikes
+
+
+## Guarantees at least `minimum` spikes by scanning the ground for safe slots.
+static func _fill_minimum(spikes: Array, minimum: int) -> void:
+	if spikes.size() >= minimum:
+		return
+	for segment in FLOOR_SEGMENTS:
+		var x: float = float(segment[0]) + 45.0
+		while x <= float(segment[1]) - 45.0:
+			if _has_room(spikes, x, 80.0):
+				spikes.append([x, FLOOR_TOP, 80.0])
+				if spikes.size() >= minimum:
+					return
+			x += 15.0
 
 
 static func _has_room(spikes: Array, x: float, width: float) -> bool:
@@ -81,7 +96,7 @@ static func _has_room(spikes: Array, x: float, width: float) -> bool:
 		if absf(x - spike[0]) < (width + spike[2]) * 0.5 + 60.0:
 			return false
 	for shard in SHARDS:
-		if shard[1] >= FLOOR_TOP - 50.0 and absf(x - shard[0]) < width * 0.5 + 34.0:
+		if absf(x - shard[0]) < width * 0.5 + 34.0:
 			return false
 	for mover in MOVERS:
 		if absf(x - mover[4]) < (width + mover[2]) * 0.5 + 30.0 or absf(x - mover[0]) < (width + mover[2]) * 0.5 + 30.0:
